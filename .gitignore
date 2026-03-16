@@ -25,15 +25,15 @@ wheels/
 .installed.cfg
 *.egg
 
-# Dataset and model artifacts
-data/
-outputs/
+# Dataset and model artifacts (root-level only)
+/data/
+/outputs/
 *.h5
 *.keras
 *.pkl
 *.pth
-models/
-checkpoints/
+/models/
+/checkpoints/
 
 # Documentation (per project requirements)
 docs/
