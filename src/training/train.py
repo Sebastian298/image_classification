@@ -2,6 +2,7 @@
 Training pipeline for animal image classification.
 """
 
+import json
 from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
 
@@ -93,6 +94,8 @@ def train_model(
                 verbose=1,
             )
         )
+        with open(output_dir / "class_indices.json", "w", encoding="utf-8") as f:
+            json.dump(class_indices, f, indent=2)
 
     history = model.fit(
         train_gen,
