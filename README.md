@@ -28,8 +28,10 @@ A deep learning system for classifying animal species from images. The project i
 3. Download the dataset:
 
    ```bash
-   python scripts/download_data.py
+   python main.py download
    ```
+
+   Or: `python scripts/download_data.py`
 
    This downloads the Animals-10 dataset from Kaggle and organizes it into `data/animales/` with one folder per class (cat, dog, horse, etc.).
 
@@ -57,44 +59,80 @@ For Kaggle download, ensure you have:
 
 ## Usage
 
+All operations can be run via the main orchestrator `main.py`:
+
+### Download Dataset
+
+```bash
+python main.py download
+```
+
 ### Training
 
 Train a custom CNN:
 
 ```bash
-python scripts/run_training.py --model custom_cnn --epochs 20
+python main.py train --model custom_cnn --epochs 20
 ```
 
 Train with transfer learning (MobileNetV2):
 
 ```bash
-python scripts/run_training.py --model mobilenet --epochs 15
+python main.py train --model mobilenet --epochs 15
 ```
 
 Available models: `custom_cnn`, `custom_cnn_medium`, `custom_cnn_deep`, `vgg16`, `mobilenet`, `resnet50`
 
+### Prediction and Visualization
+
+After training, run predictions to see which animals are classified and their results:
+
+```bash
+# Print classification results (predicted class, confidence, top 3)
+python main.py predict
+
+# Also save a visualization figure with images and predictions
+python main.py predict --visualize
+
+# Predict on a specific folder (e.g., only cat images)
+python main.py predict --images data/animales/cat --num-images 8 --visualize
+```
+
+Output shows: image name, predicted class, confidence score, and top 3 predictions per image.
+
 ### Hyperparameter Tuning
 
 ```bash
-python scripts/run_training.py --tune --trials 5
+python main.py tune --trials 5
 ```
 
 ### Cross-Validation
 
 ```bash
-python scripts/run_training.py --cross-validate --folds 5
+python main.py cross-validate --folds 5
+```
+
+### Alternative: Scripts
+
+You can also use the individual scripts:
+
+```bash
+python scripts/download_data.py
+python scripts/run_training.py --model custom_cnn --epochs 20
 ```
 
 ## Project Structure
 
 ```
 image_classification/
+├── main.py             # Main orchestrator (download, train, predict, tune, cross-validate)
 ├── src/
 │   ├── data/           # Data download and generators
 │   ├── models/         # CNN and transfer learning models
 │   ├── evaluation/     # Cross-validation, confusion matrix, tuning
+│   ├── predictor.py    # Prediction and visualization
 │   └── training/       # Training pipeline
-├── scripts/            # CLI entry points
+├── scripts/            # CLI entry points (download_data, run_training)
 ├── data/               # Dataset (created by download script)
 └── docs/               # Documentation
 ```
